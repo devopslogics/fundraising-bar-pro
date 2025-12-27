@@ -1,0 +1,181 @@
+/* ============================
+   General Bar Layout
+   ============================ */
+.my-donation-bar {
+    width: 100%;
+    position: fixed;
+    left: 0;
+    z-index: 9999;
+    box-sizing: border-box;
+    padding: 15px;
+}
+
+.my-donation-bar-top {
+    top: 0;
+}
+
+.my-donation-bar-bottom {
+    bottom: 0;
+}
+
+.my-donation-bar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 20px;
+}
+
+.my-donation-bar-text {
+    flex: 1;
+    line-height: 1.5;
+}
+
+/* Logo wrapper */
+.org-logo-wrapper img {
+    max-height: 100px;
+    width: auto;
+    display: block;
+}
+
+/* Donation Buttons */
+.donation-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+#stripe-donate-button {
+    background-color: #007bff;
+    color: #fff;
+    border: 1px solid #007bff;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#stripe-donate-button:hover {
+    background-color: #007bff;
+    color: #ffffff;
+}
+
+/* Custom Amount */
+#custom-amount {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Fee Recovery / Recurring */
+.fee-recovery {
+    margin-bottom: 10px;
+}
+.recurring-option {
+    margin-bottom: 10px;
+}
+
+/* Total Amount */
+.total-amount {
+    margin-bottom: 10px;
+}
+
+/* Donate Button */
+#paypal-donate-button {
+    background-color: #28a745 !important;
+    color: #ffffff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+#paypal-donate-button:hover {
+    background-color: #218838 !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .my-donation-bar {
+        width: 100%;
+        padding: 10px;
+    }
+    .my-donation-bar-content {
+        flex-direction: column;
+        align-items: center;
+        max-width: 100%;
+        gap: 15px;
+    }
+    .my-donation-bar-text {
+        text-align: center;
+    }
+    .donation-buttons {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+}
+
+/* Close Button */
+.close-button {
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #000;
+    padding: 5px;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+.close-button:hover {
+    color: #666;
+}
+
+/* ============================
+   Always-Shake Effect for Preferred Amount
+   ============================ */
+.preferred-donation {
+    border: 2px solid red !important;
+    background-color: #ffe6e6 !important;
+    color: #ff0000 !important;
+    font-weight: bold;
+    animation: preferred-donation-shake 0.3s infinite alternate;
+}
+
+@keyframes preferred-donation-shake {
+  0%   { transform: translateX(-3px); }
+  100% { transform: translateX(3px); }
+}
+
+/* ============================
+   Progress Bar
+   ============================ */
+.fund-progress-wrapper {
+    margin-top: 20px;
+    color: inherit; /* match the bar text color */
+    font-size: 14px;
+}
+
+.fund-progress-label {
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.fund-progress-bar {
+    background: #ddd;
+    height: 10px;
+    width: 100%;
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+}
+
+.fund-progress-fill {
+    background: #76c043; /* or any color you like */
+    height: 100%;
+    width: 0; /* set dynamically via inline style */
+    transition: width 0.3s ease;
+}
